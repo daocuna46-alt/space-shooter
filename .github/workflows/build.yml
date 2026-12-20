@@ -1,0 +1,31 @@
+name: Build IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -project SpaceShooter.xcodeproj -scheme SpaceShooter \
+            -sdk iphoneos -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: Package IPA
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/SpaceShooter.app dist/Payload/
+          cd dist && zip -qry SpaceShooter.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpaceShooter-ipa
+          path: dist/SpaceShooter.ipa
