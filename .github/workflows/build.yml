@@ -1,4 +1,4 @@
-name: Build IPA
+﻿name: Build IPA
 on:
   push:
     branches: [main]
@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
@@ -29,3 +29,4 @@ jobs:
         with:
           name: SpaceShooter-ipa
           path: dist/SpaceShooter.ipa
+
