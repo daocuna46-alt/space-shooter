@@ -1,0 +1,22 @@
+name: SpaceShooter
+options:
+  bundleIdPrefix: com.operator
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  SpaceShooter:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.operator.spaceshooter
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
